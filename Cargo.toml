@@ -1,0 +1,24 @@
+[package]
+name = "crutv"
+version = "0.1.0"
+edition = "2024"
+description = "Cru TV: launcher minimalista para Android TV"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+android-activity = { version = "0.6", features = ["native-activity"] }
+ndk = { version = "0.9", features = ["nativewindow"] }
+jni = "0.21"
+log = "0.4"
+android_logger = "0.14"
+fontdue = "0.9"
+
+[profile.release]
+opt-level = 3 # velocidade: o desenho por software roda na CPU fraca da TV
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

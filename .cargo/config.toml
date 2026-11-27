@@ -1,0 +1,8 @@
+# Android 15+ pode usar páginas de 16 KB; alinhar a .so evita recusa na instalação
+[target.aarch64-linux-android]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
+
+# ARMv7: toda TV 32 bits atual tem NEON (o NDK já assume desde a r21)
+# O aviso do rustc de feature instável é esperado
+[target.armv7-linux-androideabi]
+rustflags = ["-C", "target-feature=+neon"]

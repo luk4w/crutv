@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por art/gen.py: mude ICON_BG lá -->
+<resources>
+    <color name="icon_bg">#FFFFFF</color>
+</resources>
